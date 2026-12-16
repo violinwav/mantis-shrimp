@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mantis shrimp: articulated 3D model, robotic twin and blueprint</title>
+    <meta name="description" content="Interactive, animated 3D model of the peacock mantis shrimp (Odontodactylus scyllarus) with a robotic twin built from off-the-shelf components and a blueprint view." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307222e'/%3E%3Ccircle cx='11' cy='13' r='5' fill='%23b98fa0'/%3E%3Ccircle cx='21' cy='13' r='5' fill='%23b98fa0'/%3E%3Cpath d='M6 13h10M16 13h10' stroke='%2307222e' stroke-width='1.6'/%3E%3Cpath d='M8 24c5 3 11 3 16 0' stroke='%23f2b33d' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <a class="skip" href="#tree">Skip to component list</a>
+    <a class="skip" href="#details">Skip to part details</a>
+
+    <header class="bar">
+      <div class="brand">
+        <h1>Mantis shrimp</h1>
+        <p class="latin"><i lang="la">Odontodactylus scyllarus</i></p>
+      </div>
+
+      <fieldset class="seg" id="skin-group">
+        <legend>Model</legend>
+        <label><input type="radio" name="skin" value="bio" checked /><span>Biological</span></label>
+        <label><input type="radio" name="skin" value="robot" /><span>Robotic</span></label>
+      </fieldset>
+
+      <fieldset class="seg" id="render-group">
+        <legend>Render</legend>
+        <label><input type="radio" name="render" value="shaded" checked /><span>Shaded</span></label>
+        <label><input type="radio" name="render" value="blueprint" /><span>Blueprint</span></label>
+      </fieldset>
+
+      <div class="field">
+        <label for="anim">Animation</label>
+        <select id="anim"></select>
+      </div>
+
+      <button type="button" id="play" class="btn"><span class="ico" aria-hidden="true"></span><span class="txt">Pause animation</span></button>
+
+      <div class="field speed">
+        <label for="speed">Speed</label>
+        <input type="range" id="speed" min="0.1" max="2" step="0.1" value="1" aria-valuetext="1 times" />
+        <span id="speed-val" class="num">1.0x</span>
+      </div>
+
+      <div class="group" role="group" aria-label="Camera view">
+        <button type="button" class="btn" data-view="iso">Iso</button>
+        <button type="button" class="btn" data-view="side">Side</button>
+        <button type="button" class="btn" data-view="top">Top</button>
+        <button type="button" class="btn" data-view="front">Front</button>
+        <button type="button" class="btn" data-view="bottom">Bottom</button>
+      </div>
+
+      <div class="group" role="group" aria-label="Display options">
+        <button type="button" class="btn toggle" id="skeleton" aria-pressed="false">Skeleton</button>
+        <button type="button" class="btn toggle" id="xray" aria-pressed="false">X-ray shells</button>
+      </div>
+
+      <div class="group" role="group" aria-label="Reference">
+        <button type="button" class="btn" id="open-bom">Bill of materials</button>
+        <button type="button" class="btn" id="open-about">About and sources</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section id="components" class="panel" aria-labelledby="h-components">
+        <h2 id="h-components">Components</h2>
+        <div class="field stack">
+          <label for="filter">Filter parts</label>
+          <input type="search" id="filter" autocomplete="off" aria-controls="tree" />
+        </div>
+        <p id="filter-status" class="quiet"></p>
+        <ul id="tree" role="tree" aria-labelledby="h-components"></ul>
+      </section>
+
+      <section id="viewer" class="viewer" aria-labelledby="h-view">
+        <h2 id="h-view" class="vh">3D view</h2>
+        <canvas id="view" tabindex="0" role="application" aria-label="3D view of the mantis shrimp model" aria-describedby="viewer-help"></canvas>
+        <p id="viewer-help" class="vh">
+          With the 3D view focused: arrow keys orbit, Shift plus arrow keys pan, plus and minus zoom, Home resets the view, 1 to 5 choose the Iso, Side, Top, Front and Bottom views, Space plays or pauses, Escape clears the selection. Parts can also be selected from the component list.
+        </p>
+        <div id="tooltip" class="tooltip" aria-hidden="true" hidden></div>
+        <div class="hud" id="hud">
+          <p id="timescale" class="timescale" hidden></p>
+          <p id="status-line" class="status-line"></p>
+          <div class="scalebar" aria-hidden="true"><span class="bar-line" id="scale-line"></span><span id="scale-text"></span></div>
+        </div>
+        <div class="viewtools" role="group" aria-label="View controls">
+          <button type="button" class="btn sq" data-cam="left" aria-label="Rotate view left"><span aria-hidden="true">&#8630;</span></button>
+          <button type="button" class="btn sq" data-cam="right" aria-label="Rotate view right"><span aria-hidden="true">&#8631;</span></button>
+          <button type="button" class="btn sq" data-cam="up" aria-label="Tilt view up"><span aria-hidden="true">&#8593;</span></button>
+          <button type="button" class="btn sq" data-cam="down" aria-label="Tilt view down"><span aria-hidden="true">&#8595;</span></button>
+          <button type="button" class="btn sq" data-cam="panLeft" aria-label="Pan view left"><span aria-hidden="true">&#8592;</span></button>
+          <button type="button" class="btn sq" data-cam="panRight" aria-label="Pan view right"><span aria-hidden="true">&#8594;</span></button>
+          <button type="button" class="btn sq" data-cam="panUp" aria-label="Pan view up"><span aria-hidden="true">&#8679;</span></button>
+          <button type="button" class="btn sq" data-cam="panDown" aria-label="Pan view down"><span aria-hidden="true">&#8681;</span></button>
+          <button type="button" class="btn sq" data-cam="in" aria-label="Zoom in"><span aria-hidden="true">+</span></button>
+          <button type="button" class="btn sq" data-cam="out" aria-label="Zoom out"><span aria-hidden="true">&minus;</span></button>
+          <button type="button" class="btn sq wide" data-cam="reset">Reset view</button>
+        </div>
+        <div class="titleblock" id="titleblock" hidden>
+          <table>
+            <caption class="vh">Drawing title block</caption>
+            <tbody>
+              <tr><th scope="row">Title</th><td id="tb-title"></td></tr>
+              <tr><th scope="row">Scale</th><td id="tb-scale"></td></tr>
+              <tr><th scope="row">Length</th><td id="tb-length"></td></tr>
+              <tr><th scope="row">View</th><td id="tb-view"></td></tr>
+              <tr><th scope="row">Grid</th><td>10 mm and 50 mm (animal scale)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="webgl-error" class="error" role="alert" hidden></div>
+      </section>
+
+      <section id="details" class="panel" aria-labelledby="h-details" tabindex="-1">
+        <h2 id="h-details">Part details</h2>
+        <div id="details-body"></div>
+      </section>
+    </main>
+
+    <div id="live" class="vh" role="status"></div>
+
+    <dialog id="bom" aria-labelledby="bom-title">
+      <div class="dialog-head">
+        <h2 id="bom-title">Bill of materials: robotic twin</h2>
+        <button type="button" class="btn" data-close>Close</button>
+      </div>
+      <div id="bom-body"></div>
+    </dialog>
+
+    <dialog id="about" aria-labelledby="about-title">
+      <div class="dialog-head">
+        <h2 id="about-title">About this model</h2>
+        <button type="button" class="btn" data-close>Close</button>
+      </div>
+      <div id="about-body"></div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
